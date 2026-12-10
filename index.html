@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>İnsan-Makine Deneyim Laboratuvarı</title>
+  <link rel="stylesheet" href="shared/theme.css" />
+  <style>
+    body { overflow: auto; }
+    .wrap { max-width: 1500px; margin: 0 auto; padding: 4vmin 3vmin; }
+    h1 { margin: 0; text-align: center; font-family: var(--font-head); font-size: clamp(30px, 5vmin, 64px); line-height: 1.05;
+         background: linear-gradient(180deg, #fff, #8fd0ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .sub { text-align: center; color: var(--text-dim); font-weight: 700; font-size: clamp(14px, 2vmin, 22px); }
+    .flow { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 2.5vmin 0 3.5vmin; font-family: var(--font-head); font-weight: 800; font-size: clamp(16px, 2.4vmin, 28px); }
+    .flow span { padding: .2em 1.1em; border: 2px solid currentColor; border-radius: 999px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2vmin; }
+    .card { --c: var(--c-blue); display: block; padding: 22px; text-decoration: none; color: var(--text); border-color: var(--c); transition: transform .15s; min-height: 190px; }
+    .card:active { transform: scale(.97); }
+    .card .n { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: 3px solid var(--c); color: var(--c);
+               font-family: var(--font-head); font-weight: 800; font-size: 26px; box-shadow: 0 0 12px var(--c); }
+    .card h2 { font-family: var(--font-head); margin: 12px 0 4px; font-size: 26px; line-height: 1.1; }
+    .card p { margin: 0; color: var(--text-dim); font-weight: 700; }
+    .card .soon { display: inline-block; margin-top: 12px; font-size: 13px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.08); color: var(--text-dim); }
+    .card .go { display: inline-block; margin-top: 12px; font-size: 13px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: var(--c); color: #04122e; }
+    .card.off { opacity: .55; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>İnsan-Makine Deneyim Laboratuvarı</h1>
+    <p class="sub">Güvenli, sürdürülebilir ve insan merkezli yapay zekâ için okuryazarlık</p>
+    <div class="flow">
+      <span style="color:var(--c-blue)">Düşün</span><span style="color:var(--c-green)">Keşfet</span>
+      <span style="color:var(--c-yellow)">Tasarla</span><span style="color:var(--c-red)">Üret</span>
+      <span style="color:var(--c-pink)">Deneyimle</span>
+    </div>
+    <div class="grid">
+      <a class="panel card" href="modules/01-yuz-ifadesi/index.html" style="--c:var(--c-cyan)"><span class="n">1</span><h2>Yüz İfadesi Analizi</h2><p>Duyguyu anla, sınırlarını fark et.</p><span class="go">BAŞLA ›</span></a>
+      <a class="panel card off" style="--c:var(--c-green)"><span class="n">2</span><h2>Akıllı Bina Cephesi</h2><p>Işıktan enerjiye, sürdürülebilir yaşam alanları.</p><span class="soon">Yakında</span></a>
+      <a class="panel card off" style="--c:var(--c-orange)"><span class="n">3</span><h2>Hava Piyanosu</h2><p>Dokunmadan çal, sensörleri keşfet.</p><span class="soon">Yakında</span></a>
+      <a class="panel card off" style="--c:var(--c-purple)"><span class="n">4</span><h2>Makine Öğrenmesiyle Sokoban</h2><p>Kendi hareketlerinle yapay zekâyı eğit.</p><span class="soon">Yakında</span></a>
+      <a class="panel card off" style="--c:var(--c-blue)"><span class="n">5</span><h2>Biyometrik Enerji Aktivasyonu</h2><p>Vücudunun verisiyle enerji üret.</p><span class="soon">Yakında</span></a>
+      <a class="panel card off" style="--c:var(--c-green)"><span class="n">6</span><h2>Astrobotanik ve Mars Serası</h2><p>Sınırlı kaynaklarla daha iyi bir gelecek.</p><span class="soon">Yakında</span></a>
+      <a class="panel card off" style="--c:var(--c-yellow)"><span class="n">7</span><h2>Robotik El</h2><p>İnsan ve makine birlikte daha fazla yapabilir.</p><span class="soon">Yakında</span></a>
+    </div>
+  </div>
+</body>
+</html>

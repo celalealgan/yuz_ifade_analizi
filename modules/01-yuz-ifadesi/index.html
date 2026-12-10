@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <title>Yüz İfadesi Analizi</title>
+  <link rel="stylesheet" href="../../shared/theme.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app" id="app" data-step="1">
+    <!-- ÜST BAŞLIK -->
+    <header class="top">
+      <a class="lab-badge hex-chip" href="../../index.html" title="Ana menü">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="9" fill="none" stroke="currentColor" stroke-width="3"/><ellipse cx="20" cy="20" rx="18" ry="6" fill="none" stroke="currentColor" stroke-width="2.5" transform="rotate(-20 20 20)"/></svg>
+        <span>İnsan Makine<br />Deneyim Laboratuvarı</span>
+      </a>
+      <div class="titles">
+        <h1>YÜZ İFADESİ ANALİZİ</h1>
+        <p>Yapay zekâ yüz hareketlerinden duygu tahmini yapar <b>•</b> Ama bir insanın ne hissettiğini bilemez</p>
+      </div>
+      <div class="motto">
+        <span>Düşün</span><span>Keşfet</span><span>Öğren</span><span class="em">Daha İyi Bir Yarın İçin</span>
+      </div>
+    </header>
+
+    <!-- ANA SAHNE -->
+    <main class="stage">
+      <section class="panel indicators" aria-label="Yüz göstergeleri">
+        <h2>Sistem ne ölçüyor?</h2>
+        <div id="indicatorList" class="ind-list"></div>
+        <p class="note">Sistem yalnızca <b>yüz hareketlerini</b> ölçer.<br /><strong>Ne hissettiğini bilemez.</strong></p>
+      </section>
+
+      <section class="panel facebox" aria-label="Yüz haritası">
+        <div class="cam-deco" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <canvas id="facemap"></canvas>
+        <div class="scanline" aria-hidden="true"></div>
+        <div class="live" id="liveBadge"><span class="dot"></span><span id="liveText">Hazırlanıyor</span></div>
+        <div class="points-badge">Görüntün değil, yalnızca <b>478 nokta</b></div>
+        <div class="attract" id="attract">
+          <div class="attract-face" aria-hidden="true">🙂</div>
+          <div class="attract-title">Kameraya bak!</div>
+          <div class="attract-sub">Ekranın önünde, yaklaşık 50–80 cm uzakta dur.</div>
+        </div>
+        <p class="caption">Yüzdeki nokta konumları analiz ediliyor…</p>
+      </section>
+
+      <div class="right">
+        <section class="panel prediction" aria-label="Duygu tahmini">
+          <h2>DUYGU TAHMİNİ <small>(Olasılık Değerleri)</small></h2>
+          <div id="emotionList" class="emo-list"></div>
+          <p class="info"><span class="i">i</span>Bu sonuçlar bir <b>tahmindir</b>. Kesin değildir.</p>
+        </section>
+
+        <section class="panel privacy" aria-label="Gizlilik">
+          <div class="lock" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><rect x="9" y="21" width="30" height="22" rx="5" fill="currentColor"/><path d="M15 21v-6a9 9 0 0 1 18 0v6" fill="none" stroke="currentColor" stroke-width="4.5"/><circle cx="24" cy="31" r="3.4" fill="#0b1f5c"/><rect x="22.6" y="32" width="2.8" height="6" rx="1.4" fill="#0b1f5c"/></svg>
+          </div>
+          <div>
+            <h3>GİZLİLİĞİN ÖNEMLİ</h3>
+            <ul>
+              <li>Yüz görüntüsü kaydedilmez</li>
+              <li>Kimlik tespiti yapılmaz</li>
+              <li>Sen ayrılınca ekran sıfırlanır</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- GÖREV KARTI -->
+    <section class="panel task" id="task" aria-live="polite"></section>
+
+    <!-- ADIMLAR -->
+    <nav class="steps" aria-label="Adımlar">
+      <button class="step hex-chip" data-go="1"><span class="num">1</span>
+        <svg viewBox="0 0 48 48"><path d="M4 24s7-12 20-12 20 12 20 12-7 12-20 12S4 24 4 24z" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="24" cy="24" r="6" fill="currentColor"/></svg>BAK</button>
+      <span class="chev" aria-hidden="true">»</span>
+      <button class="step hex-chip" data-go="2"><span class="num">2</span>
+        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="7" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M24 5v7M24 36v7M5 24h7M36 24h7M10.6 10.6l5 5M32.4 32.4l5 5M10.6 37.4l5-5M32.4 15.6l5-5" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>DEĞİŞTİR</button>
+      <span class="chev" aria-hidden="true">»</span>
+      <button class="step hex-chip" data-go="3"><span class="num">3</span>
+        <svg viewBox="0 0 48 48"><path d="M19 5h10M21 5v14L9 39a3 3 0 0 0 2.6 4.5h24.8A3 3 0 0 0 39 39L27 19V5" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M14 32h20" stroke="currentColor" stroke-width="3.5"/></svg>DENE</button>
+      <span class="chev" aria-hidden="true">»</span>
+      <button class="step hex-chip" data-go="4"><span class="num">4</span>
+        <svg viewBox="0 0 48 48"><path d="M24 8c-4-4-12-2-12 5-5 1-6 8-2 11-3 4 0 10 5 10 1 5 7 7 9 3 2 4 8 2 9-3 5 0 8-6 5-10 4-3 3-10-2-11 0-7-8-9-12-5z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M24 8v29" stroke="currentColor" stroke-width="3"/></svg>DÜŞÜN</button>
+      <span class="chev" aria-hidden="true">»</span>
+      <div class="human hex-chip">
+        <svg viewBox="0 0 48 48"><circle cx="24" cy="14" r="7" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M10 42c0-9 6-14 14-14s14 5 14 14" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="9" cy="20" r="4.5" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="39" cy="20" r="4.5" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+        Kararı insan verir
+      </div>
+    </nav>
+
+    <!-- YÜKLENİYOR / HATA -->
+    <div class="overlay" id="overlay" hidden>
+      <div class="overlay-card panel">
+        <div class="spinner" id="ovSpinner"></div>
+        <h2 id="ovTitle">Yapay zekâ modeli yükleniyor…</h2>
+        <p id="ovText">Birkaç saniye sürebilir.</p>
+        <div class="ov-actions" id="ovActions"></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <div class="mode-badge" id="modeBadge" hidden>DEMO</div>
+  </div>
+
+  <!-- Kamera görüntüsü yalnızca analiz için kullanılır, ekranda gösterilmez -->
+  <video id="video" playsinline muted autoplay hidden></video>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

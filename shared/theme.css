@@ -1,0 +1,88 @@
+/* BİLFEN İnsan-Makine Deneyim Laboratuvarı — ortak tema (7 modül) */
+@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap");
+
+:root {
+  --bg: #050d2b;
+  --bg-2: #0a1a4a;
+  --panel: rgba(10, 30, 86, 0.72);
+  --panel-solid: #0b1f5c;
+  --line: rgba(90, 160, 255, 0.45);
+  --line-strong: #3fa0ff;
+  --text: #eaf3ff;
+  --text-dim: #9db6e6;
+  --glow: 0 0 18px rgba(63, 160, 255, 0.55);
+
+  /* Modül akış renkleri (Düşün → Keşfet → Tasarla → Üret → Deneyimle) */
+  --c-blue: #3fa0ff;
+  --c-green: #3ee07a;
+  --c-yellow: #ffc93c;
+  --c-red: #ff4d5e;
+  --c-pink: #ff4fd8;
+  --c-purple: #a879ff;
+  --c-cyan: #34e3ff;
+  --c-orange: #ff9a3c;
+
+  --radius: 18px;
+  --font-head: "Baloo 2", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Nunito", "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+}
+
+body {
+  background:
+    radial-gradient(1200px 700px at 50% -10%, rgba(63, 160, 255, 0.22), transparent 60%),
+    radial-gradient(900px 600px at 100% 110%, rgba(168, 121, 255, 0.18), transparent 60%),
+    linear-gradient(180deg, var(--bg-2), var(--bg));
+}
+
+/* Neon panel */
+.panel {
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 24px rgba(63, 160, 255, 0.12), var(--glow);
+  backdrop-filter: blur(6px);
+}
+
+.hex-chip {
+  clip-path: polygon(6% 0, 94% 0, 100% 50%, 94% 100%, 6% 100%, 0 50%);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.kiosk-btn {
+  min-height: 56px;
+  padding: 0 28px;
+  border-radius: 999px;
+  border: 2px solid var(--line-strong);
+  background: linear-gradient(180deg, #1b4fb8, #0d2a72);
+  font-family: var(--font-head);
+  font-size: 22px;
+  font-weight: 700;
+  box-shadow: var(--glow);
+  transition: transform .12s ease, filter .12s ease;
+}
+.kiosk-btn:active { transform: scale(.96); filter: brightness(1.2); }
+.kiosk-btn.ghost { background: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
